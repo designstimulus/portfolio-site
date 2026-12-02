@@ -1,0 +1,163 @@
+.card{will-change:transform,opacity}
+@keyframes card-in{from{opacity:0;transform:translateY(-72px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.card{will-change:auto}}
+
+.frame-intro { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-frame-intro {
+    --frame-intro-duration: 2.36s;
+    --frame-intro-handoff: 1.94s;
+  }
+
+  .has-frame-intro .frame-intro {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    pointer-events: none;
+  }
+
+  .frame-intro-playing .frame-intro {
+    animation: frame-intro-visibility var(--frame-intro-duration) step-end both;
+  }
+
+  .frame-intro__matte {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+  }
+
+  .frame-intro-playing .frame-intro__matte {
+    animation: frame-intro-exit var(--frame-intro-duration) cubic-bezier(.74, 0, .25, 1) both;
+  }
+
+  .frame-intro__word {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    color: #111;
+    font-size: clamp(26px, 20vw, 286px);
+    font-weight: 400;
+    line-height: .9;
+    letter-spacing: -.07em;
+  }
+
+  .frame-intro-playing .frame-intro__word {
+    animation: frame-intro-flight var(--frame-intro-duration) both;
+  }
+
+  .frame-intro__opening,
+  .frame-intro__landing { grid-area: 1 / 1; }
+
+  .frame-intro__opening { position: relative; }
+  .frame-intro__landing { opacity: 0; }
+
+  .frame-intro-playing .frame-intro__opening {
+    animation: frame-intro-opening var(--frame-intro-duration) ease-out both;
+  }
+
+  .frame-intro-playing .frame-intro__landing {
+    animation: frame-intro-landing var(--frame-intro-duration) ease-out both;
+  }
+
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .frame-intro__opening {
+      background-color: #111;
+      background-image: url('./assets/frame-intro.webp');
+      background-size: 100% 600%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .frame-intro-playing .frame-intro__opening {
+      animation: frame-intro-opening var(--frame-intro-duration) ease-out both, frame-intro-cuts 1.3s step-end both;
+    }
+  }
+
+  .frame-intro__opening::after {
+    content: attr(data-title);
+    position: absolute;
+    inset: 0;
+    color: #111;
+    opacity: 0;
+  }
+
+  .frame-intro-playing .frame-intro__opening::after {
+    animation: frame-intro-title var(--frame-intro-duration) ease-out both;
+  }
+
+  .has-frame-intro .hero--black .hero-copy h1 > span {
+    animation-delay: calc(var(--frame-intro-handoff) + var(--line, 0) * 120ms);
+  }
+
+  .has-frame-intro .hero--black .hero-note {
+    animation-delay: calc(var(--frame-intro-handoff) + .55s);
+  }
+
+  .has-frame-intro .hero--black .hero-copy h1 > span:first-child {
+    animation: none;
+  }
+
+  .has-frame-intro .hero-copy h1 > span:first-child > .hero-word { opacity: 0; }
+
+  .frame-intro-playing .hero-copy h1 > span:first-child > .hero-word:not([data-frame-intro-target]) {
+    animation: note-reveal .55s var(--frame-intro-handoff) both;
+  }
+
+  .frame-intro-playing .hero-copy h1 > span:first-child > [data-frame-intro-target] {
+    animation: frame-intro-target var(--frame-intro-duration) step-end both;
+  }
+
+}
+
+@keyframes frame-intro-cuts {
+  0% { background-position: center 0%; }
+  17% { background-position: center 20%; }
+  34% { background-position: center 40%; }
+  50% { background-position: center 60%; }
+  67% { background-position: center 80%; }
+  83%, 100% { background-position: center 100%; }
+}
+
+@keyframes frame-intro-flight {
+  0% { transform: scale(1.28) translateY(3%); animation-timing-function: cubic-bezier(.17, .8, .23, 1); }
+  55% { transform: scale(1); }
+  65% { transform: scale(1.025); animation-timing-function: cubic-bezier(.58, .04, .22, 1); }
+  100% { transform: translate(var(--frame-landing-x, 0px), var(--frame-landing-y, 0px)) scale(var(--frame-landing-scale, 1)); }
+}
+
+@keyframes frame-intro-title {
+  0%, 48% { opacity: 0; }
+  60%, 100% { opacity: 1; }
+}
+
+@keyframes frame-intro-opening {
+  0%, 65% { opacity: 1; }
+  73%, 100% { opacity: 0; }
+}
+
+@keyframes frame-intro-landing {
+  0%, 65% { opacity: 0; }
+  73%, 100% { opacity: 1; }
+}
+
+@keyframes frame-intro-exit {
+  0%, 65% { clip-path: inset(0); }
+  87%, 100% { clip-path: inset(100% 0 0); }
+}
+
+@keyframes frame-intro-visibility {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+
+@keyframes frame-intro-target {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
