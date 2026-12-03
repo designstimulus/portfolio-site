@@ -133,12 +133,23 @@
   overflow: hidden;
 }
 
-.animated-grid .card--mobile-extra { display: none; }
+.animated-grid .collage { opacity: 1; }
+.animated-grid .card { background: #fff; }
+.animated-grid .card img { object-fit: contain; }
+.animated-grid .card video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.animated-grid .card video.has-playing-video { opacity: 1; }
 .grid-swipe-hint { display: none; }
 
 @media (max-width: 700px) {
   .animated-grid { --lane-w: calc((100vw - 2 * var(--gutter)) / 3 * .8); }
-  .animated-grid .card--mobile-extra { display: block; }
 }
 
 @media (any-pointer: coarse) {

@@ -21,6 +21,14 @@ const caseImages = [
     contribution: 'Shaped the story and visual language for the launch promo and product demo.',
   },
   {
+    file: 'monotype-motion-cover',
+    title: 'Monotype Motion Guidelines',
+    alt: 'Oversized green Japanese katakana on white from the Monotype motion reel',
+    tags: ['Motion design', 'Brand guidelines'],
+    page: './work/monotype-motion-guidelines.html',
+    contribution: 'Founding designer on Monotype’s motion team. Helped turn years of video work into a reusable design system.',
+  },
+  {
     image: 'assets/selected-work/static-ad/cover.jpg',
     title: 'Static Ad Production System',
     alt: 'A two-by-two grid of Monotype’s French webinar ads, with letterform keys, colorful type, a phone, and a yellow cart',
@@ -39,20 +47,12 @@ const caseImages = [
   },
   {
     image: 'assets/selected-work/after-school/cover.jpg',
-    title: 'After School Programs',
-    alt: 'After School Programs title in colourful lettering on a pastel background',
+    title: 'Type at Play',
+    alt: 'After School Programs title with colourful lettering and workshop illustrations on cream',
     year: 2026,
     tags: ['Campaign', 'Typography'],
     page: './work/after-school-programs.html',
     contribution: 'Created five visual identities for one children’s workshop campaign.',
-  },
-  {
-    file: 'monotype-motion-cover',
-    title: 'Monotype Motion Guidelines',
-    alt: 'Oversized green Japanese katakana on white from the Monotype motion reel',
-    tags: ['Motion design', 'Brand guidelines'],
-    page: './work/monotype-motion-guidelines.html',
-    contribution: 'Founding designer on Monotype’s motion team. Helped turn years of video work into a reusable design system.',
   },
 ];
 

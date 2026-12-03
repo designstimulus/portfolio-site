@@ -1,48 +1,117 @@
 const photos = [
-  'assets/selected-work/gotham-billboard.webp',
-  'assets/selected-work/creative-characters-collage.webp',
-  'assets/selected-work/accessibility-webinar.webp',
-  'assets/selected-work/graffica-marca.webp',
-  'assets/selected-work/gotham-poster-wall.webp',
-  'assets/selected-work/creative-characters-title.webp',
-  'assets/selected-work/french-market-ad.webp',
-  'assets/selected-work/graffica-type-specimens.webp',
-  'assets/selected-work/gotham-t-shirt.webp',
-  'assets/selected-work/creative-characters-reel-frames.webp',
-  'assets/selected-work/static-ad-workflow.webp',
-  'assets/selected-work/graffica-type.webp',
-  'assets/selected-work/gotham-street-signs.webp',
-  'assets/selected-work/creative-characters-reel-grid.webp',
-  'assets/selected-work/webinar-banner.webp',
-  'assets/selected-work/graffica-print-mockup.webp',
-  'assets/selected-work/gotham-at-night.webp',
-  'assets/selected-work/creative-characters-type.webp',
-  'assets/selected-work/static-ad-red-keys.webp',
-  'assets/selected-work/graffica-shapes.webp',
+  ['assets/selected-work/gotham-billboard.webp', 1.778],
+  ['assets/home-grid/calling-all-type-billboard.webp', 1.8],
+  ['assets/selected-work/creative-characters-title.webp', 1, 'assets/video/creative-characters-opener.mp4'],
+  ['assets/selected-work/accessibility-webinar.webp', 1],
+  ['assets/video/monotype-motion/ui-focus.jpg', 16 / 9, 'assets/video/monotype-motion/ui-focus.mp4'],
+  ['assets/selected-work/graffica-marca.webp', 0.754],
+  ['assets/selected-work/gotham-poster-wall.webp', 1.778],
+  ['assets/home-grid/idea-improvisation-theatre.webp', 1.8],
+  ['assets/selected-work/french-market-ad.webp', 1],
+  ['assets/video/monotype-motion/word-reveal.jpg', 1, 'assets/video/monotype-motion/word-reveal.mp4'],
+  ['assets/selected-work/gotham-t-shirt.webp', 1.778],
+  ['assets/home-grid/winter-cabin-motion.webp', 1, 'assets/home-grid/winter-cabin-motion.mp4'],
+  ['assets/home-grid/vextor-watch-dial.webp', 1.25],
+  ['assets/selected-work/graffica-type.webp', 0.754],
+  ['assets/selected-work/gotham-street-signs.webp', 1.778],
+  ['assets/home-grid/monotype-connect-graphic-rights.webp', 16 / 9],
+  ['assets/selected-work/webinar-banner.webp', 1.8],
+  ['assets/selected-work/gotham-at-night.webp', 1.8],
+  ['assets/home-grid/tall-small-type-posters.webp', 1.8],
+  ['assets/home-grid/monotype-more-choice.webp', 16 / 9],
+  ['assets/home-grid/ad-post-07.webp', 1],
+  ['assets/home-grid/dc-artboard-2.webp', 1.777],
+  ['assets/home-grid/monotype-collaborate-deliver.webp', 16 / 9],
+  ['assets/video/monotype-motion/artwork.jpg', 16 / 9, 'assets/video/monotype-motion/artwork.mp4'],
+  ['assets/home-grid/idea-sur-and-taal.webp', 1.155],
+  ['assets/home-grid/ad-post-11.webp', 1],
+  ['assets/home-grid/monotype-blue-cap.webp', 1.8],
+  ['assets/home-grid/vextor-watch-movement.webp', 1.25],
+  ['assets/home-grid/idea-my-colorful-world.webp', 1.8],
+  ['assets/selected-work/after-school/flyer-covers/read-with-ease.webp', 1],
+  ['assets/home-grid/idea-storytellers-huddle.webp', 1.739],
+  ['assets/home-grid/font-family-notebook.webp', 1.8],
+  ['assets/home-grid/monotype-graphic-rights-keychain.webp', 16 / 9],
+  ['assets/home-grid/idea-read-with-ease.webp', 1.127],
+  ['assets/home-grid/helvet-display.webp', 1.333],
+  ['assets/home-grid/monotype-creative-advantage-cap.webp', 16 / 9],
+  ['assets/home-grid/dc-04.webp', 1],
+  ['assets/home-grid/gotham-04-06.webp', 0.8],
+  ['assets/home-grid/object-brand-board.webp', 1.5],
+  ['assets/selected-work/after-school/flyer-covers/sur-and-taal.webp', 1],
+  ['assets/selected-work/after-school/flyer-covers/musical-theatre.webp', 1],
+  ['assets/home-grid/playhaus-hero.webp', 16 / 9],
+  ['assets/home-grid/monotype-fonts-smartwatch.webp', 16 / 9],
+  ['assets/home-grid/vextor-technical-visuals.webp', 1.8],
+  ['assets/home-grid/dc-03.webp', 1],
+  ['assets/selected-work/after-school/flyer-covers/toddlers-explorations.webp', 1],
+  ['assets/home-grid/playhaus-2.webp', 0.645],
+  ['assets/home-grid/dc-artboard-3.webp', 0.645],
+  ['assets/home-grid/vextor-watch-lifestyle.webp', 1.25],
+  ['assets/selected-work/after-school/flyer-covers/baby-beats.webp', 1],
+  ['assets/home-grid/monotype-creative-advantage-unboxing.webp', 16 / 9],
+  ['assets/home-grid/vextor-watch-strap.webp', 1.5],
+  ['assets/selected-work/after-school/flyer-covers/theater-fellowship.webp', 1],
+  ['assets/home-grid/open-house-flyer-03.webp', 1],
+  ['assets/selected-work/after-school/flyer-covers/day-care.webp', 1],
+  ['assets/home-grid/dreaming-child-workshop-cutout.webp', 1.569],
+  ['assets/selected-work/after-school/flyer-covers/storytellers-huddle.webp', 1],
+  ['assets/home-grid/ad-post-06-copy-5.webp', 1],
+  ['assets/home-grid/vextor-box-and-watch.webp', 1.25],
+  ['assets/home-grid/dc-05.webp', 1],
+  ['assets/home-grid/vextor-identity.webp', 1.5],
+  ['assets/home-grid/dc-06.webp', 1],
+  ['assets/home-grid/gotham-04-02.webp', 0.8],
+  ['assets/home-grid/ad-post-12.webp', 1],
+  ['assets/home-grid/vextor-campaign-board.webp', 1.5],
 ];
-const ratios=['16 / 9','9 / 16','4 / 5','2 / 3','1 / 1'];
-let seed=17;const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
-const collage=document.querySelector('.collage');
-for (let column = 0; column < 10; column++) {
+let seed = 17;
+const rand = () => {
+  seed = (seed * 9301 + 49297) % 233280;
+  return seed / 233280;
+};
+const collage = document.querySelector('.collage');
+const columnCount = Math.min(10, Math.max(1, Math.floor(photos.length / 7)));
+for (let column = 0; column < columnCount; column++) {
   const lane = document.createElement('div');
   lane.className = 'lane';
   lane.style.setProperty('--lane-offset', `${Math.round(rand() * 42 - 21)}px`);
 
-  for (let row = 0; row < 15; row++) {
+  for (let index = column; index < photos.length; index += columnCount) {
+    const [imagePath, ratio, videoPath] = photos[index];
+    const row = Math.floor(index / columnCount);
     const card = document.createElement('article');
-    const extraMobileRow = row >= 10;
     card.className = 'card';
-    card.classList.toggle('card--mobile-extra', extraMobileRow);
-    card.style.cssText = `width:100%;aspect-ratio:${ratios[(column + row) % ratios.length]};--delay:${column * 40 + row * 45}ms`;
-    const image = photos[(column * 2 + row) % photos.length];
-    card.innerHTML = `<img src="${image}" alt="" loading="${extraMobileRow ? 'lazy' : 'eager'}">`;
+    card.style.aspectRatio = ratio;
+    card.style.setProperty('--delay', `${column * 40 + row * 45}ms`);
+
+    const image = document.createElement('img');
+    image.alt = '';
+    image.fetchPriority = row < 3 && column < 6 ? 'auto' : 'low';
+    image.src = imagePath;
+    card.append(image);
+
+    if (videoPath) {
+      const clip = document.createElement('video');
+      clip.muted = true;
+      clip.loop = true;
+      clip.playsInline = true;
+      clip.preload = 'none';
+      clip.src = videoPath;
+      clip.addEventListener('playing', () => clip.classList.add('has-playing-video'));
+      for (const event of ['pause', 'waiting', 'error', 'emptied']) {
+        clip.addEventListener(event, () => clip.classList.remove('has-playing-video'));
+      }
+      card.append(clip);
+    }
     lane.append(card);
   }
   collage.append(lane);
 }
-[...collage.children].forEach(lane=>collage.append(lane.cloneNode(true)));
 const lanes = [...collage.children];
 const gridCards = [...collage.querySelectorAll('.card')];
+const gridClips = [...collage.querySelectorAll('video')];
+const visibleGridClips = new Set();
 const hero = document.querySelector('.animated-grid');
 const allowGridExit = matchMedia('(prefers-reduced-motion: no-preference)');
 const toggle = hero.querySelector('.motion-toggle');
@@ -69,11 +138,35 @@ function drift(now) {
   requestDrift();
 }
 
+function syncGridClips() {
+  const canPlay = gridVisible && !paused && allowGridExit.matches && !hero.classList.contains('is-exiting');
+  for (const clip of gridClips) {
+    if (canPlay && visibleGridClips.has(clip)) {
+      if (clip.paused) clip.play().catch(() => {});
+    } else {
+      clip.pause();
+    }
+  }
+}
+
+const clipObserver = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) visibleGridClips.add(target);
+    else visibleGridClips.delete(target);
+  }
+  syncGridClips();
+}, { root: hero.querySelector('.grid-art') });
+gridClips.forEach(clip => clipObserver.observe(clip));
+
 new IntersectionObserver(([entry]) => {
   gridVisible = entry.isIntersecting;
   requestDrift();
+  syncGridClips();
 }).observe(hero);
-allowGridExit.addEventListener('change', requestDrift);
+allowGridExit.addEventListener('change', () => {
+  requestDrift();
+  syncGridClips();
+});
 toggle.addEventListener('click', () => {
   paused = !paused;
   document.body.classList.toggle('paused', paused);
@@ -81,12 +174,14 @@ toggle.addEventListener('click', () => {
   motionIcon.classList.toggle('scribble-icon--pause', !paused);
   motionLabel.textContent = paused ? 'Play motion' : 'Pause motion';
   requestDrift();
+  syncGridClips();
 });
 hero.addEventListener('pointermove', event => {
   if (paused || !allowGridExit.matches || event.pointerType === 'touch' || hero.classList.contains('is-exiting')) return;
   const bounds = hero.getBoundingClientRect();
   const progress = clampProgress((event.clientX - bounds.left) / bounds.width);
-  document.documentElement.style.setProperty('--rail-x', `${-progress * bounds.width * 1.68}px`);
+  const travel = Math.max(0, collage.offsetWidth - bounds.width);
+  document.documentElement.style.setProperty('--rail-x', `${-progress * travel}px`);
 });
 const centerCta=document.querySelector('.center-cta');if(centerCta)centerCta.addEventListener('click',e=>{e.preventDefault();document.querySelector('.outro').classList.add('show');setTimeout(()=>document.querySelector('.outro').classList.remove('show'),650)});
 const taste = document.querySelector('.manifesto');
@@ -200,6 +295,7 @@ if (allowGridExit.matches && CSS.supports('position', 'sticky')) {
     hero.classList.remove('is-returning');
     taste.classList.remove('is-hiding');
     hero.classList.add('is-exiting');
+    syncGridClips();
     taste.classList.add('is-revealing');
   }
 
@@ -210,6 +306,7 @@ if (allowGridExit.matches && CSS.supports('position', 'sticky')) {
     hero.classList.add('is-returning');
     taste.classList.add('is-hiding');
     requestDrift();
+    syncGridClips();
   }
 
   function updateChat(distance) {
@@ -235,8 +332,13 @@ if (allowGridExit.matches && CSS.supports('position', 'sticky')) {
 
   function measureRunway() {
     const viewport = hero.clientHeight;
-    gridTravel = fifth.offsetTop + fifth.offsetHeight - first.offsetTop;
-    runway = Math.min(gridTravel, viewport * .85);
+    const fiveCardHeight = fifth.offsetTop + fifth.offsetHeight - first.offsetTop;
+    const shortestLane = Math.min(...lanes.map(lane => {
+      const last = lane.lastElementChild;
+      return last.offsetTop + last.offsetHeight;
+    }));
+    gridTravel = Math.min(fiveCardHeight, Math.max(0, shortestLane - viewport));
+    runway = Math.min(fiveCardHeight, viewport * .85);
     stage.style.setProperty('--grid-runway', `${runway}px`);
     stage.style.setProperty('--taste-runway', `${(statementScrolls + chatScrolls) * viewport}px`);
     updateStage();

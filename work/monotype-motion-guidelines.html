@@ -24,28 +24,7 @@
           <p class="mini-study__lede">A shared set of rules for how Monotype moves across brand films, social posts, and product demos.</p>
         </div>
         <div class="motion-study__hero">
-          <div class="mini-study__reel-collage" aria-hidden="true">
-            <img src="../assets/video/monotype-motion/hierarchy.jpg" alt="">
-            <video src="../assets/video/monotype-motion/overview.mp4" poster="../assets/video/monotype-motion/overview.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
-            <img src="../assets/video/monotype-motion/split-swipe.jpg" alt="">
-            <img src="../assets/video/monotype-motion/variable-type.jpg" alt="">
-            <video src="../assets/video/monotype-motion/social.mp4" poster="../assets/video/monotype-motion/social.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
-            <img src="../assets/video/monotype-motion/clarity.jpg" alt="">
-            <img src="../assets/video/monotype-motion/continuity.jpg" alt="">
-            <video src="../assets/video/monotype-motion/icon-to-wordmark.mp4" poster="../assets/video/monotype-motion/icon-to-wordmark.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
-            <video src="../assets/video/monotype-motion/artwork.mp4" poster="../assets/video/monotype-motion/artwork.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
-            <img src="../assets/video/monotype-motion/word-reveal.jpg" alt="">
-            <img src="../assets/video/monotype-motion/match-cut.jpg" alt="">
-            <img src="../assets/video/monotype-motion/ui-focus.jpg" alt="">
-            <img src="../assets/video/monotype-motion/type-rise.jpg" alt="">
-            <img src="../assets/video/monotype-motion/partner-end-frame.jpg" alt="">
-            <img src="../assets/video/monotype-motion/social-lettering.jpg" alt="">
-            <img src="../assets/video/monotype-motion/typed-logo.jpg" alt="">
-            <img src="../assets/video/monotype-motion/card-wipe.jpg" alt="">
-            <img src="../assets/video/monotype-motion/swipe-up.jpg" alt="">
-            <img src="../assets/video/monotype-motion/end-frame.jpg" alt="">
-            <img src="../assets/video/monotype-motion/rhythm.jpg" alt="">
-          </div>
+          <video class="motion-study__hero-video" src="../assets/video/monotype-motion/hero-collage.mp4" poster="../assets/video/monotype-motion/hero-collage.webp" width="1280" height="720" muted playsinline loop preload="none" aria-hidden="true"></video>
           <button class="motion-study__motion-toggle" type="button" hidden>Pause collage</button>
         </div>
       </header>
@@ -129,53 +108,58 @@
         </ul>
       </section>
       <section class="mini-study__campaign-art motion-study__type" aria-labelledby="motion-type-title">
-        <h2 id="motion-type-title">Typography by format</h2>
-        <p class="motion-study__type-note">Use Helvetica Now MT Display Bold for headlines and Helvetica Now MT Text for body copy.</p>
+        <header class="motion-study__type-header">
+          <h2 id="motion-type-title">Typography by format</h2>
+          <p>Set headlines in <strong>Helvetica Now MT Display Bold</strong> and body copy in <strong>Helvetica Now MT Text</strong>.</p>
+        </header>
         <div class="motion-study__formats">
-          <figure>
+          <div class="motion-study__format">
+            <header class="motion-study__format-label">
+              <h3>Widescreen</h3>
+              <span>16:9</span>
+            </header>
             <div class="motion-study__format-preview">
-              <img src="../assets/video/monotype-motion/type-widescreen.jpg" alt="Widescreen typography layout with a single-line title and a marked left margin" width="960" height="540" loading="lazy">
+              <img src="../assets/video/monotype-motion/type-widescreen.jpg" alt="Widescreen title with a marked 10% left margin" width="960" height="540" loading="lazy">
             </div>
-            <figcaption>
-              <h3>Widescreen <span>16:9</span></h3>
-              <dl>
-                <div><dt>One line</dt><dd>96 px · 10% left padding</dd></div>
-                <div><dt>Two to three lines</dt><dd>72–80 px · 5% left padding</dd></div>
-                <div><dt>Body copy</dt><dd>32–40 px · 5% left padding</dd></div>
-              </dl>
-            </figcaption>
-          </figure>
-          <figure>
+            <dl class="motion-study__format-specs">
+              <div><dt>Single-line headline</dt><dd><strong>96 px</strong><span>10% left padding</span></dd></div>
+              <div><dt>Two to three lines</dt><dd><strong>72–80 px</strong><span>5% left padding</span></dd></div>
+              <div><dt>Body copy</dt><dd><strong>32–40 px</strong><span>5% left padding</span></dd></div>
+            </dl>
+          </div>
+          <div class="motion-study__format">
+            <header class="motion-study__format-label">
+              <h3>Square</h3>
+              <span>1:1</span>
+            </header>
             <div class="motion-study__format-preview">
               <img src="../assets/video/monotype-motion/type-square.jpg" alt="Square typography layout with a blue accent in the title and a marked left margin" width="960" height="960" loading="lazy">
             </div>
-            <figcaption>
-              <h3>Square <span>1:1</span></h3>
-              <dl>
-                <div><dt>One line</dt><dd>64 px · 10% padding</dd></div>
-                <div><dt>Two to three lines</dt><dd>52 px · 10% padding</dd></div>
-              </dl>
-            </figcaption>
-          </figure>
-          <figure>
+            <dl class="motion-study__format-specs">
+              <div><dt>Single-line headline</dt><dd><strong>64 px</strong><span>10% padding</span></dd></div>
+              <div><dt>Two to three lines</dt><dd><strong>52 px</strong><span>10% padding</span></dd></div>
+            </dl>
+          </div>
+          <div class="motion-study__format">
+            <header class="motion-study__format-label">
+              <h3>Vertical</h3>
+              <span>9:16</span>
+            </header>
             <div class="motion-study__format-preview">
-              <img src="../assets/video/monotype-motion/type-vertical.jpg" alt="Vertical typography layout with a single-line title and a marked left margin" width="540" height="960" loading="lazy">
+              <img src="../assets/video/monotype-motion/type-vertical.jpg" alt="Vertical title with a marked 10% left margin" width="540" height="960" loading="lazy">
             </div>
-            <figcaption>
-              <h3>Vertical <span>9:16</span></h3>
-              <dl>
-                <div><dt>One line</dt><dd>64 px · 10% padding</dd></div>
-                <div><dt>Two to three lines</dt><dd>52 px · 10% padding</dd></div>
-              </dl>
-            </figcaption>
-          </figure>
+            <dl class="motion-study__format-specs">
+              <div><dt>Single-line headline</dt><dd><strong>64 px</strong><span>10% padding</span></dd></div>
+              <div><dt>Two to three lines</dt><dd><strong>52 px</strong><span>10% padding</span></dd></div>
+            </dl>
+          </div>
         </div>
       </section>
     </article>
   </main>
   <script>
     const collage = document.querySelector('.motion-study__hero');
-    const collageClips = collage.querySelectorAll('video');
+    const collageVideo = collage.querySelector('video');
     const collageToggle = collage.querySelector('button');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let motionEnabled = !reduceMotion.matches;
@@ -183,12 +167,14 @@
 
     function syncCollage() {
       collageToggle.textContent = motionEnabled ? 'Pause collage' : 'Play collage';
-      for (const clip of collageClips) {
-        if (motionEnabled && collageVisible) {
-          clip.play().catch(() => {});
-        } else {
-          clip.pause();
-        }
+      if (motionEnabled && collageVisible) {
+        collageVideo.play().catch(error => {
+          if (error.name !== 'NotAllowedError') return;
+          motionEnabled = false;
+          collageToggle.textContent = 'Play collage';
+        });
+      } else {
+        collageVideo.pause();
       }
     }
 

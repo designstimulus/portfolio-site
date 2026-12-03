@@ -369,6 +369,28 @@ html,body{overflow-x:hidden;overflow-y:auto}.case-studies{position:relative;min-
   .after-school-logo-grid { width: 108%; margin-inline: -4%; }
 }
 
+.after-school-flyer-covers__note {
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.after-school-flyer-covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 20px);
+}
+
+.after-school-flyer-covers img {
+  border: 1px solid var(--study-line);
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .after-school-flyer-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .mini-study__board-link {
   display: inline-flex;
   align-items: center;
@@ -540,6 +562,15 @@ html,body{overflow-x:hidden;overflow-y:auto}.case-studies{position:relative;min-
   position: relative;
 }
 
+.motion-study__hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #111;
+}
+
 .motion-study__motion-toggle {
   position: absolute;
   inset: auto 10px 10px auto;
@@ -593,64 +624,129 @@ html,body{overflow-x:hidden;overflow-y:auto}.case-studies{position:relative;min-
   line-height: 1.16;
 }
 
-.motion-study__type { margin-top: clamp(36px, 6vw, 78px); }
+.motion-study__type {
+  margin-top: clamp(36px, 6vw, 78px);
+}
 
-.motion-study__type-note {
-  margin: -7px 0 24px;
+.motion-study__type-header {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: end;
+  gap: 12px 28px;
+  margin-bottom: clamp(22px, 3.5vw, 40px);
+}
+
+.motion-study__type-header h2 {
+  margin: 0;
+  font-size: clamp(32px, 4.6vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+.motion-study__type-header p {
+  max-width: 36ch;
+  margin: 0;
   color: var(--ink-muted);
+  font-size: 15px;
   line-height: 1.23;
 }
 
+.motion-study__type-header strong { color: var(--ink); }
+
 .motion-study__formats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 36px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .85fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--rule);
 }
 
-.motion-study__formats figure { margin: 0; }
+.motion-study__format {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  background: #fff;
+}
+
+.motion-study__format-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 15px clamp(12px, 1.7vw, 24px);
+  background: var(--accent-tint);
+}
+
+.motion-study__format-label h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.85vw, 23px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.motion-study__format-label span {
+  color: var(--accent);
+  font: 600 clamp(14px, 1.6vw, 20px)/1.2 ui-monospace, monospace;
+  white-space: nowrap;
+}
 
 .motion-study__format-preview {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  aspect-ratio: 4 / 3;
-  padding: 8%;
-  border: 1px solid var(--study-line);
-  border-radius: 8px;
+  height: clamp(158px, 23vw, 300px);
+  padding: clamp(10px, 2vw, 28px);
   background: var(--paper);
 }
 
 .motion-study__format-preview img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  outline: 1px solid var(--rule);
 }
 
-.motion-study__formats h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 14px 0 10px;
-  font-size: clamp(18px, 2vw, 24px);
-  letter-spacing: -.024em;
-}
-
-.motion-study__formats h3 span {
-  color: var(--ink-muted);
-  font: 500 13px/1.2 ui-monospace, monospace;
-}
-
-.motion-study__formats dl {
-  display: grid;
-  gap: 8px;
+.motion-study__format-specs {
   margin: 0;
+  padding: 0 clamp(12px, 1.7vw, 24px) 6px;
   font-size: 14px;
   line-height: 1.23;
 }
 
-.motion-study__formats dt { font-weight: 600; }
-.motion-study__formats dd { margin: 2px 0 0; color: var(--ink-muted); }
+.motion-study__format-specs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 12px;
+  padding: 15px 0;
+}
+
+.motion-study__format-specs > div + div {
+  border-top: 1px solid var(--study-line);
+}
+
+.motion-study__format-specs dt { color: var(--ink-muted); }
+
+.motion-study__format-specs dd {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  text-align: right;
+}
+
+.motion-study__format-specs strong {
+  font-size: clamp(15px, 1.6vw, 21px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.motion-study__format-specs dd span {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
 
 @media (max-width: 880px) {
   .mini-study__campaign-art .motion-study__examples {
@@ -660,8 +756,10 @@ html,body{overflow-x:hidden;overflow-y:auto}.case-studies{position:relative;min-
 
 @media (max-width: 720px) {
   .motion-study .mini-study__facts dd { line-height: 1.3; }
+  .motion-study__type-header,
   .motion-study__formats { grid-template-columns: 1fr; }
-  .motion-study__format-preview { max-width: 440px; }
+
+  .motion-study__format-preview { height: clamp(188px, 57vw, 280px); }
 }
 
 @media (max-width: 500px) {
