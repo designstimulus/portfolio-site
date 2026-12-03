@@ -71,6 +71,19 @@ const rand = () => {
   return seed / 233280;
 };
 const collage = document.querySelector('.collage');
+
+function updateGridMediaFit(media) {
+  const sourceWidth = media.naturalWidth ?? media.videoWidth;
+  const sourceHeight = media.naturalHeight ?? media.videoHeight;
+  const { clientWidth, clientHeight } = media;
+  const fittedWidth = sourceHeight ? clientHeight * sourceWidth / sourceHeight : clientWidth;
+  const hasSideSpace = clientHeight > 0 && fittedWidth < clientWidth - 1;
+  media.classList.toggle('has-side-space', hasSideSpace);
+}
+
+const gridMediaSizes = new ResizeObserver(entries => {
+  for (const { target } of entries) updateGridMediaFit(target);
+});
 const columnCount = Math.min(10, Math.max(1, Math.floor(photos.length / 7)));
 for (let column = 0; column < columnCount; column++) {
   const lane = document.createElement('div');
@@ -88,8 +101,10 @@ for (let column = 0; column < columnCount; column++) {
     const image = document.createElement('img');
     image.alt = '';
     image.fetchPriority = row < 3 && column < 6 ? 'auto' : 'low';
+    image.addEventListener('load', () => updateGridMediaFit(image));
     image.src = imagePath;
     card.append(image);
+    gridMediaSizes.observe(image);
 
     if (videoPath) {
       const clip = document.createElement('video');
@@ -97,12 +112,14 @@ for (let column = 0; column < columnCount; column++) {
       clip.loop = true;
       clip.playsInline = true;
       clip.preload = 'none';
+      clip.addEventListener('loadedmetadata', () => updateGridMediaFit(clip));
       clip.src = videoPath;
       clip.addEventListener('playing', () => clip.classList.add('has-playing-video'));
       for (const event of ['pause', 'waiting', 'error', 'emptied']) {
         clip.addEventListener(event, () => clip.classList.remove('has-playing-video'));
       }
       card.append(clip);
+      gridMediaSizes.observe(clip);
     }
     lane.append(card);
   }

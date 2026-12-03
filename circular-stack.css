@@ -89,10 +89,9 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: clamp(16px, 2vw, 28px);
-  line-height: 1.26;
   letter-spacing: -.028em;
 }
-.case-card__contribution { color: var(--ink-muted); font-size: 13px; line-height: 1.68; }
+.case-card__contribution { color: var(--ink-muted); font-size: 13px; line-height: var(--body-copy-leading); }
 .case-card__meta { grid-row: 3; }
 
 .case-card__arrow {
