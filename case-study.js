@@ -3,7 +3,7 @@ const gothamPage = './work/gotham.html';
 const caseImages = [
   {
     file: 'gotham-billboard',
-    title: 'Gotham 25th Anniversary',
+    title: 'Gotham 25th anniversary',
     alt: 'A Times Square billboard concept celebrating 25 years of Gotham',
     year: 2026,
     tags: ['Campaign', 'Typography'],
@@ -12,7 +12,7 @@ const caseImages = [
   },
   {
     image: 'assets/video/what-the-fonts/introduce-the-tool.webp',
-    title: 'WHAT THE FONTS',
+    title: 'What the fonts',
     alt: 'WhatTheFont wordmark over oversized letterforms',
     year: 2023,
     featured: true,
@@ -22,7 +22,7 @@ const caseImages = [
   },
   {
     file: 'monotype-motion-cover',
-    title: 'Monotype Motion Guidelines',
+    title: 'Monotype motion guidelines',
     alt: 'Oversized green Japanese katakana on white from the Monotype motion reel',
     tags: ['Motion design', 'Brand guidelines'],
     page: './work/monotype-motion-guidelines.html',
@@ -30,7 +30,7 @@ const caseImages = [
   },
   {
     image: 'assets/selected-work/static-ad/cover.jpg',
-    title: 'Static Ad Production System',
+    title: 'Static ad production system',
     alt: 'A two-by-two grid of Monotype’s French webinar ads, with letterform keys, colorful type, a phone, and a yellow cart',
     page: './work/static-ad-production.html',
     tags: ['Design systems', 'Digital ads'],
@@ -38,7 +38,7 @@ const caseImages = [
   },
   {
     file: 'creative-characters-title',
-    title: 'Creative Characters Podcast',
+    title: 'Creative characters podcast',
     alt: 'Black-and-white Creative Characters intro with the title repeated at different sizes',
     year: 2022,
     tags: ['Social campaign', 'Collage'],
@@ -47,7 +47,7 @@ const caseImages = [
   },
   {
     image: 'assets/selected-work/after-school/cover.jpg',
-    title: 'Type at Play',
+    title: 'Type at play',
     alt: 'After School Programs title with colourful lettering and workshop illustrations on cream',
     year: 2026,
     tags: ['Campaign', 'Typography'],

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sarvesh Bane’s social campaign design for Monotype’s Creative Characters podcast.">
-  <title>Creative Characters — Sarvesh Bane</title>
-  <link rel="stylesheet" href="../style.css?v=balanced-subheadings">
-  <link rel="stylesheet" href="../case-study.css?v=balanced-subheadings">
+  <meta name="description" content="How Sarvesh Bane led creative direction for Monotype’s Creative Characters reels as average views rose from about 3.4K to 12K per reel.">
+  <title>Creative characters — Sarvesh Bane</title>
+  <link rel="stylesheet" href="../style.css?v=shared-body-copy">
+  <link rel="stylesheet" href="../case-study.css?v=shared-body-copy">
 </head>
 <body class="mini-study">
   <main class="mini-study__inner">
@@ -14,15 +14,19 @@
       <a href="../index.html#work"><span class="scribble-icon scribble-icon--back" aria-hidden="true"></span> All work</a>
       <a href="../index.html">Sarvesh Bane</a>
     </nav>
-    <article aria-labelledby="study-title">
+    <article class="creative-study" aria-labelledby="study-title">
       <header class="mini-study__campaign">
         <div class="mini-study__campaign-opening">
           <div>
-            <p class="mini-study__credit">Monotype · 2022</p>
-            <h1 class="mini-study__title--long" id="study-title"><span>CREATIVE</span> <span>CHARACTERS</span></h1>
+            <p class="mini-study__credit">Monotype podcast · 2022</p>
+            <h1 class="mini-study__title--long" id="study-title"><span>Creative</span> <span>characters</span></h1>
           </div>
-          <p class="mini-study__lede">I led creative direction for Monotype’s Creative Characters podcast reels.</p>
+          <dl class="creative-study__result">
+            <dt>Approximate average views per reel</dt>
+            <dd><span>3.4K</span> <span class="creative-study__result-arrow">→</span> <span>12K</span></dd>
+          </dl>
         </div>
+        <p class="creative-study__opening-decision">The image-heavy opening worked best with 12–15 approved reference images. With only five or six, I chose animated type so the guest’s strongest line could carry the opening.</p>
         <div class="mini-study__reel-collage" role="group" aria-label="Creative Characters reel collage featuring Mindy Seu, Dewey Saunders, Ximena Amaya, and Maureen Raisch">
           <img src="../assets/video/creative-characters-banner/ximena-1.jpg" width="300" height="300" alt="">
           <video src="../assets/video/creative-characters-mindy-seu.mp4?v=opening" poster="../assets/video/creative-characters-mindy-seu.jpg?v=opening" width="1080" height="1080" muted playsinline preload="none" aria-hidden="true"></video>
@@ -53,19 +57,32 @@
         </div>
         <div>
           <dt>My role</dt>
-          <dd>I led creative direction with a junior designer and motion lead. We explored an image-heavy edit and a type-led version. Animated type let us keep the guest’s strongest line at the center, even with only five or six approved images.</dd>
+          <dd>I led creative direction with a junior designer and a motion lead. We used the guest’s delivery to set the pace of the typography, collage, and transitions.</dd>
         </div>
         <div>
           <dt>Final outcome</dt>
-          <dd>
-            <p>The format ran across about 13 episodes. Approximate campaign averages:</p>
-            <ul class="mini-study__metrics">
-              <li><strong>3.4K <span aria-label="to">→</span> 12K</strong><span>Views per reel</span></li>
-              <li><strong>50 <span aria-label="to">→</span> 320</strong><span>Likes per reel</span></li>
-            </ul>
-          </dd>
+          <dd>We used the format across about 13 episodes. Average likes rose from about 50 to 320 per reel.</dd>
         </div>
       </dl>
+      <section class="mini-study__campaign-art creative-study__openings" aria-labelledby="openings-title">
+        <h2 id="openings-title">Two ways to open the reel</h2>
+        <div class="case-storyboard creative-study__opening-grid">
+          <figure>
+            <video class="mini-study__tile-video" src="../assets/video/creative-characters-image-heavy-opening.mp4" poster="../assets/video/creative-characters-image-heavy-opening.webp" width="640" height="640" controls playsinline preload="none" aria-labelledby="image-heavy-title"></video>
+            <figcaption>
+              <h3 id="image-heavy-title">Image-heavy · Mark Bloom</h3>
+              <p>Type specimens and project imagery give each idea a visual reference. This approach worked best with 12–15 approved images.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <video class="mini-study__tile-video" src="../assets/video/creative-characters-type-led-opening.mp4" poster="../assets/video/creative-characters-type-led-opening.webp" width="640" height="640" controls playsinline preload="none" aria-labelledby="type-led-title"></video>
+            <figcaption>
+              <h3 id="type-led-title">Type-led · Mindy Seu</h3>
+              <p>Animated words and changes in scale follow the guest’s delivery. Five or six approved images were enough to anchor the edit.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
       <section class="mini-study__campaign-art mini-study__campaign-art--square" aria-labelledby="campaign-art-title">
         <h2 id="campaign-art-title">The campaign artwork</h2>
         <ul class="case-storyboard">
@@ -85,7 +102,7 @@
             <video class="mini-study__tile-video" src="../assets/video/creative-characters-outro.mp4" poster="../assets/video/creative-characters-outro.jpg" width="1080" height="1080" muted controls playsinline preload="none" aria-label="Creative Characters series outro with the Monotype wordmark"></video>
           </li>
           <li>
-            <a class="mini-study__case-link" href="https://designstimulus.github.io/PORTFOLIO/#case-cc">
+            <a class="mini-study__case-link" id="project-drive" href="https://drive.google.com/file/d/1SwoJfi7QHD5yHGGbEDhndrJlAb7Czc__/view?usp=sharing">
               <span>View full<br>case study</span>
               <span class="scribble-icon scribble-icon--out" aria-hidden="true"></span>
             </a>
@@ -96,7 +113,7 @@
   </main>
   <script>
     const collage = document.querySelector('.mini-study__reel-collage');
-    const excerpts = document.querySelectorAll('.mini-study__tile-video');
+    const excerpts = document.querySelectorAll('.mini-study__campaign-art--square .mini-study__tile-video');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     if (!reduceMotion.matches && 'IntersectionObserver' in window) {
       const excerptVisibility = new IntersectionObserver(entries => {

@@ -9,11 +9,20 @@
   --accent-hover: #204780;
   --accent-tint: #dfeafa;
   --accent-light: #a9c6f5;
+  --body-copy-size: 1rem;
   --body-copy-leading: 1.04;
+  --body-copy-lead-size: clamp(17px, 1.95vw, 25px);
 }
 :where(p, dd) {
   line-height: var(--body-copy-leading);
   text-wrap: pretty;
+}
+
+:where(.hero-note p, .taste-profile p, .portfolio-about__examples p, .case-modal__body,
+       .mini-study p, .mini-study__facts dd, .static-study__section dd,
+       .gotham-study__press-copy > span:last-child) {
+  font-size: var(--body-copy-size);
+  line-height: var(--body-copy-leading);
 }
 
 :where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
@@ -395,7 +404,7 @@
 
 .taste-profile__back:hover { background: var(--paper); }
 .taste-profile__back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.taste-profile p { margin: 14px 0 0; font-size: clamp(14px, 2vw, 17px); }
+.taste-profile p { margin: 14px 0 0; }
 
 .taste-profile__skills {
   display: flex;
@@ -420,7 +429,6 @@
   padding-top: 14px;
   border-top: 1px solid var(--rule);
   color: var(--ink-muted);
-  font-size: 14px;
 }
 
 .taste-chat__skill .skill-token__icon {
@@ -689,7 +697,7 @@
   max-width: 31ch;
   margin: 0 0 4px;
   color: var(--ink-muted);
-  font-size: clamp(16px, 1.65vw, 22px);
+  font-size: var(--body-copy-lead-size);
 }
 
 .portfolio-about__examples {
@@ -714,7 +722,6 @@
   max-width: 43ch;
   margin: 0;
   color: var(--ink-muted);
-  font-size: clamp(15px, 1.35vw, 18px);
 }
 
 .portfolio-about__examples .portfolio-about__discipline {
