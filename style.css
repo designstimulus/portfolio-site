@@ -154,6 +154,8 @@
     --gutter: 14.4px;
     padding: calc(var(--gutter) * .2);
   }
+
+  .animated-grid .card :is(img, video) { scale: 1.2; }
 }
 
 @media (any-pointer: coarse) {
