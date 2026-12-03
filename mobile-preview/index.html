@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarvesh Bane — mobile preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 12px;
+      background: #eeece7;
+      color: #211e1b;
+      font: 14px/1.4 Arial, sans-serif;
+    }
+    main { width: min(100%, 390px); margin-inline: auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    h1, p { margin: 0; font-size: 14px; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px; }
+    a {
+      display: inline-grid;
+      min-height: 44px;
+      place-items: center;
+      padding-inline: 12px;
+      border: 1px solid #cfcac1;
+      border-radius: 8px;
+      color: inherit;
+    }
+    a:hover { background: #fff; }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 844px;
+      border: 0;
+      background: #fff;
+      outline: 1px solid #cfcac1;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mobile preview</h1>
+      <p>390 × 844 on desktop</p>
+    </header>
+    <nav aria-label="Preview sections">
+      <a href="../index.html?preview=home" target="portfolio-preview">Home</a>
+      <a href="../index.html?preview=grid#grid" target="portfolio-preview">Opening grid</a>
+      <a href="../index.html?preview=work#work" target="portfolio-preview">Case studies</a>
+    </nav>
+    <iframe name="portfolio-preview" title="Portfolio at phone width" src="../index.html?preview=grid#grid"></iframe>
+  </main>
+</body>
+</html>

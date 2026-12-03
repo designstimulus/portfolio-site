@@ -23,7 +23,23 @@ const photos = [
 const ratios=['16 / 9','9 / 16','4 / 5','2 / 3','1 / 1'];
 let seed=17;const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
 const collage=document.querySelector('.collage');
-for(let l=0;l<10;l++){const lane=document.createElement('div');lane.className='lane';lane.style.setProperty('--lane-offset',`${Math.round(rand()*42-21)}px`);for(let i=0;i<10;i++){const n=(l+i)%5,card=document.createElement('article');card.className='card';card.style.cssText=`width:100%;aspect-ratio:${ratios[n]};--delay:${l*40+i*45}ms`;card.innerHTML=`<img src="${photos[(l*2+i)%photos.length]}" alt="" loading="eager">`;lane.append(card)}collage.append(lane)}
+for (let column = 0; column < 10; column++) {
+  const lane = document.createElement('div');
+  lane.className = 'lane';
+  lane.style.setProperty('--lane-offset', `${Math.round(rand() * 42 - 21)}px`);
+
+  for (let row = 0; row < 15; row++) {
+    const card = document.createElement('article');
+    const extraMobileRow = row >= 10;
+    card.className = 'card';
+    card.classList.toggle('card--mobile-extra', extraMobileRow);
+    card.style.cssText = `width:100%;aspect-ratio:${ratios[(column + row) % ratios.length]};--delay:${column * 40 + row * 45}ms`;
+    const image = photos[(column * 2 + row) % photos.length];
+    card.innerHTML = `<img src="${image}" alt="" loading="${extraMobileRow ? 'lazy' : 'eager'}">`;
+    lane.append(card);
+  }
+  collage.append(lane);
+}
 [...collage.children].forEach(lane=>collage.append(lane.cloneNode(true)));
 const lanes = [...collage.children];
 const gridCards = [...collage.querySelectorAll('.card')];
@@ -147,7 +163,7 @@ function prepareGridExit(bounds) {
   });
 
   const visible = cards.filter(({ box }) =>
-    box.right > bounds.left && box.left < bounds.right &&
+    box.width > 0 && box.right > bounds.left && box.left < bounds.right &&
     box.bottom > 0 && box.top < Math.min(bounds.bottom, window.innerHeight)
   );
   visible.sort((a, b) => b.box.top - a.box.top);
@@ -178,7 +194,6 @@ if (allowGridExit.matches && CSS.supports('position', 'sticky')) {
   const chatScrolls = .54;
   let gridTravel = 0;
   let runway = 0;
-  let frame = 0;
 
   function showTaste() {
     prepareGridExit(hero.getBoundingClientRect());
@@ -210,7 +225,6 @@ if (allowGridExit.matches && CSS.supports('position', 'sticky')) {
   }
 
   function updateStage() {
-    frame = 0;
     const distance = -stage.getBoundingClientRect().top;
     collage.style.setProperty('--grid-scroll-y', `${-gridTravel * clampProgress(distance / runway)}px`);
     const showingTaste = hero.classList.contains('is-exiting');
@@ -219,20 +233,16 @@ if (allowGridExit.matches && CSS.supports('position', 'sticky')) {
     updateChat(distance);
   }
 
-  function requestStageUpdate() {
-    if (!frame) frame = requestAnimationFrame(updateStage);
-  }
-
   function measureRunway() {
     const viewport = hero.clientHeight;
     gridTravel = fifth.offsetTop + fifth.offsetHeight - first.offsetTop;
     runway = Math.min(gridTravel, viewport * .85);
     stage.style.setProperty('--grid-runway', `${runway}px`);
     stage.style.setProperty('--taste-runway', `${(statementScrolls + chatScrolls) * viewport}px`);
-    requestStageUpdate();
+    updateStage();
   }
 
-  window.addEventListener('scroll', requestStageUpdate, { passive: true });
+  window.addEventListener('scroll', updateStage, { passive: true });
   window.addEventListener('resize', measureRunway);
   measureRunway();
   if (location.hash === '#taste') tasteAnchor.scrollIntoView({ behavior: 'instant', block: 'start' });

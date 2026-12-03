@@ -50,6 +50,9 @@ const caseImages = [
 
 const deck = document.querySelector('.case-deck');
 const gallery = deck.closest('.case-studies');
+const previousCase = gallery.querySelector('.case-gallery-controls__previous');
+const nextCase = gallery.querySelector('.case-gallery-controls__next');
+const casePosition = gallery.querySelector('.case-gallery-controls__position');
 caseImages.forEach(({ file, image = `assets/selected-work/${file}.webp`, title, alt, year, featured, tags, contribution, page }, index) => {
   const card = document.createElement('article');
   card.className = 'case-card';
@@ -78,7 +81,6 @@ caseImages.forEach(({ file, image = `assets/selected-work/${file}.webp`, title, 
 });
 
 const galleryMotion = matchMedia('(prefers-reduced-motion: no-preference)');
-let arcFrame = 0;
 let currentCard;
 
 function setCurrentCard(card) {
@@ -101,7 +103,7 @@ function centerCard(card, behavior = 'instant') {
 }
 
 function updateCardArc() {
-  arcFrame = 0;
+  if (gallery.hidden) return;
   const center = deck.scrollLeft + deck.clientWidth / 2;
   const step = deck.children[1].offsetLeft - deck.children[0].offsetLeft;
   if (!step) return;
@@ -122,16 +124,17 @@ function updateCardArc() {
     }
   }
   setCurrentCard(closestCard);
-}
-
-function requestCardArc() {
-  if (!gallery.hidden && !arcFrame) {
-    arcFrame = requestAnimationFrame(updateCardArc);
+  const index = Array.prototype.indexOf.call(deck.children, currentCard);
+  const position = `${index + 1} of ${deck.children.length}`;
+  if (casePosition.textContent !== position) {
+    casePosition.textContent = position;
+    previousCase.setAttribute('aria-disabled', String(index === 0));
+    nextCase.setAttribute('aria-disabled', String(index === deck.children.length - 1));
   }
 }
 
 const galleryEntrance = new IntersectionObserver(([entry]) => {
-  if (entry.intersectionRatio < .4) return;
+  if (!entry.isIntersecting) return;
   const center = deck.scrollLeft + deck.clientWidth / 2;
   [...deck.children].forEach(card => {
     const offset = card.offsetLeft + card.offsetWidth / 2 - center;
@@ -140,13 +143,13 @@ const galleryEntrance = new IntersectionObserver(([entry]) => {
   });
   gallery.classList.replace('is-awaiting-entrance', 'is-entering');
   galleryEntrance.unobserve(gallery);
-}, { threshold: .4 });
+}, { threshold: .12 });
 
 function revealGallery() {
   const firstVisit = gallery.hidden;
   gallery.hidden = false;
   if (firstVisit) centerCard(deck.children[caseImages.findIndex(project => project.featured)]);
-  requestCardArc();
+  updateCardArc();
   if (galleryMotion.matches) {
     gallery.classList.remove('is-entering');
     gallery.classList.add('is-awaiting-entrance');
@@ -157,13 +160,26 @@ function revealGallery() {
 for (const link of document.querySelectorAll('[data-show-work]')) {
   link.addEventListener('click', revealGallery);
 }
-deck.addEventListener('scroll', requestCardArc, { passive: true });
+function moveGallery(card) {
+  if (!card) return;
+  centerCard(card);
+  updateCardArc();
+}
+
+previousCase.addEventListener('click', () => moveGallery(currentCard?.previousElementSibling));
+nextCase.addEventListener('click', () => moveGallery(currentCard?.nextElementSibling));
+deck.addEventListener('scroll', updateCardArc, { passive: true });
+new ResizeObserver(() => {
+  if (gallery.hidden || !deck.clientWidth) return;
+  if (!currentCard) centerCard(deck.children[caseImages.findIndex(project => project.featured)]);
+  updateCardArc();
+}).observe(deck);
 window.addEventListener('resize', () => {
   if (gallery.hidden || !currentCard) return;
   centerCard(currentCard);
-  requestCardArc();
+  updateCardArc();
 });
-galleryMotion.addEventListener('change', requestCardArc);
+galleryMotion.addEventListener('change', updateCardArc);
 window.addEventListener('hashchange', () => {
   if (location.hash === '#work' && gallery.hidden) {
     revealGallery();
@@ -227,6 +243,6 @@ deck.querySelectorAll('.case-card').forEach((card)=>{
     event.preventDefault();
     const dragging=deck.querySelector('.is-dragging');
     card.classList.remove('is-drop-target');
-    if(dragging && dragging!==card){const cards=[...deck.children];const from=cards.indexOf(dragging),to=cards.indexOf(card);if(from<to) card.after(dragging);else card.before(dragging);requestCardArc()}
+    if(dragging && dragging!==card){const cards=[...deck.children];const from=cards.indexOf(dragging),to=cards.indexOf(card);if(from<to) card.after(dragging);else card.before(dragging);updateCardArc()}
   });
 });
