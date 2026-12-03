@@ -124,7 +124,6 @@ function updateCardArc() {
     const distance = Math.abs(arc);
     card.style.setProperty('--case-arc-y', `${distance ** 1.3 * 44}px`);
     card.style.setProperty('--case-arc-angle', `${arc * 11}deg`);
-    card.style.setProperty('--case-arc-scale', Math.max(.57, 1 - .26 * distance));
     card.style.zIndex = String(Math.round(30 - 10 * distance));
     if (Math.abs(offset) < closestDistance) {
       closestCard = card;
