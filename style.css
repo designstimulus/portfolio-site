@@ -105,8 +105,14 @@
   color: var(--ink-muted);
 }
 
-.hero-note strong { color: var(--ink); font-size: 14px; }
-.hero-note p { margin: 5px 0 0; }
+.hero-note strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.hero-note p { margin: 0; }
 
 @media (max-width: 700px) {
   :root { --hero-height: max(490px, 73svh); }
