@@ -149,7 +149,11 @@
 .grid-swipe-hint { display: none; }
 
 @media (max-width: 700px) {
-  .animated-grid { --lane-w: calc((100vw - 2 * var(--gutter)) / 3 * .8); }
+  .animated-grid { --lane-w: calc((100vw - 2 * var(--gutter)) / 3 * 1.12); }
+  .animated-grid .collage {
+    --gutter: 14.4px;
+    padding: calc(var(--gutter) * .2);
+  }
 }
 
 @media (any-pointer: coarse) {
