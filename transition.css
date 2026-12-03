@@ -39,11 +39,11 @@
     position: relative;
     display: grid;
     justify-items: center;
-    color: #111;
+    color: var(--ink);
     font-size: clamp(26px, 20vw, 286px);
     font-weight: 400;
-    line-height: .9;
-    letter-spacing: -.07em;
+    line-height: 1.08;
+    letter-spacing: -.062em;
   }
 
   .frame-intro-playing .frame-intro__word {
@@ -66,7 +66,7 @@
 
   @supports ((background-clip: text) or (-webkit-background-clip: text)) {
     .frame-intro__opening {
-      background-color: #111;
+      background-color: var(--ink);
       background-image: url('./assets/frame-intro.webp');
       background-size: 100% 600%;
       background-repeat: no-repeat;
@@ -84,7 +84,7 @@
     content: attr(data-title);
     position: absolute;
     inset: 0;
-    color: #111;
+    color: var(--ink);
     opacity: 0;
   }
 

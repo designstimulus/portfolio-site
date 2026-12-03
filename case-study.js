@@ -46,6 +46,14 @@ const caseImages = [
     page: './work/after-school-programs.html',
     contribution: 'Created five visual identities for one children’s workshop campaign.',
   },
+  {
+    file: 'monotype-motion-cover',
+    title: 'Monotype Motion Guidelines',
+    alt: 'Oversized green Japanese katakana on white from the Monotype motion reel',
+    tags: ['Motion design', 'Brand guidelines'],
+    page: './work/monotype-motion-guidelines.html',
+    contribution: 'Founding designer on Monotype’s motion team. Helped turn years of video work into a reusable design system.',
+  },
 ];
 
 const deck = document.querySelector('.case-deck');
