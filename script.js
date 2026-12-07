@@ -1,66 +1,71 @@
 const photos = [
+  // Tiles are arranged left to right across seven lanes.
   ['assets/selected-work/gotham-billboard.webp', 1.778],
-  ['assets/home-grid/calling-all-type-billboard.webp', 1.8],
-  ['assets/selected-work/creative-characters-title.webp', 1, 'assets/video/creative-characters-opener.mp4'],
-  ['assets/selected-work/accessibility-webinar.webp', 1],
+  ['assets/video/what-the-fonts/introduce-the-tool.webp', 1],
   ['assets/video/monotype-motion/ui-focus.jpg', 16 / 9, 'assets/video/monotype-motion/ui-focus.mp4'],
+  ['assets/home-grid/monotype-saas/typetester-ai.webp', 16 / 9, 'assets/home-grid/monotype-saas/typetester-ai.mp4'],
+  ['assets/home-grid/monotype-saas/monotype-connect-pro.webp', 16 / 9, 'assets/home-grid/monotype-saas/monotype-connect-pro.mp4'],
+  ['assets/home-grid/monotype-connect-graphic-rights.webp', 16 / 9],
+  ['assets/selected-work/creative-characters-title.webp', 1, 'assets/video/creative-characters-opener.mp4'],
+
+  ['assets/selected-work/accessibility-webinar.webp', 1],
   ['assets/selected-work/graffica-marca.webp', 0.754],
+  ['assets/home-grid/calling-all-type-billboard.webp', 1.8],
+  ['assets/home-grid/monotype-saas/monotype-enterprise-connector.webp', 2, 'assets/home-grid/monotype-saas/monotype-enterprise-connector.mp4'],
+  ['assets/video/what-the-fonts/see-the-matches.webp', 1],
+  ['assets/home-grid/monotype-more-choice.webp', 16 / 9],
+  ['assets/video/what-the-fonts/upload-a-photo.webp', 1],
+
   ['assets/selected-work/gotham-poster-wall.webp', 1.778],
-  ['assets/home-grid/idea-improvisation-theatre.webp', 1.8],
   ['assets/selected-work/french-market-ad.webp', 1],
-  ['assets/video/monotype-motion/word-reveal.jpg', 1, 'assets/video/monotype-motion/word-reveal.mp4'],
-  ['assets/selected-work/gotham-t-shirt.webp', 1.778],
-  ['assets/home-grid/winter-cabin-motion.webp', 1, 'assets/home-grid/winter-cabin-motion.mp4'],
+  ['assets/home-grid/monotype-saas/find-fonts-faster.webp', 16 / 9, 'assets/home-grid/monotype-saas/find-fonts-faster.mp4'],
+  ['assets/home-grid/monotype-saas/font-licensing.webp', 16 / 9, 'assets/home-grid/monotype-saas/font-licensing.mp4'],
   ['assets/home-grid/vextor-watch-dial.webp', 1.25],
+  ['assets/selected-work/gotham-t-shirt.webp', 1.778],
+  ['assets/video/monotype-motion/word-reveal.jpg', 1, 'assets/video/monotype-motion/word-reveal.mp4'],
+
+  ['assets/video/what-the-fonts/inspect-a-match.webp', 1],
+  ['assets/home-grid/monotype-collaborate-deliver.webp', 16 / 9],
+  ['assets/home-grid/winter-cabin-motion.webp', 1, 'assets/home-grid/winter-cabin-motion.mp4'],
+  ['assets/home-grid/monotype-saas/monotype-design-teams.webp', 16 / 9, 'assets/home-grid/monotype-saas/monotype-design-teams.mp4'],
+  ['assets/home-grid/monotype-saas/font-pairing-square.webp', 1, 'assets/home-grid/monotype-saas/font-pairing-square.mp4'],
+  ['assets/home-grid/idea-improvisation-theatre.webp', 1.8],
+  ['assets/home-grid/vextor-technical-visuals.webp', 1.8],
+
   ['assets/selected-work/graffica-type.webp', 0.754],
   ['assets/selected-work/gotham-street-signs.webp', 1.778],
-  ['assets/home-grid/monotype-connect-graphic-rights.webp', 16 / 9],
   ['assets/selected-work/webinar-banner.webp', 1.8],
   ['assets/selected-work/gotham-at-night.webp', 1.8],
   ['assets/home-grid/tall-small-type-posters.webp', 1.8],
-  ['assets/home-grid/monotype-more-choice.webp', 16 / 9],
   ['assets/home-grid/ad-post-07.webp', 1],
-  ['assets/home-grid/dc-artboard-2.webp', 1.777],
-  ['assets/home-grid/monotype-collaborate-deliver.webp', 16 / 9],
+  ['assets/home-grid/monotype-saas/font-pairing-wide.webp', 16 / 9, 'assets/home-grid/monotype-saas/font-pairing-wide.mp4'],
+
   ['assets/video/monotype-motion/artwork.jpg', 16 / 9, 'assets/video/monotype-motion/artwork.mp4'],
-  ['assets/home-grid/idea-sur-and-taal.webp', 1.155],
   ['assets/home-grid/ad-post-11.webp', 1],
+  ['assets/home-grid/monotype-saas/type-potential.webp', 16 / 9, 'assets/home-grid/monotype-saas/type-potential.mp4'],
   ['assets/home-grid/monotype-blue-cap.webp', 1.8],
   ['assets/home-grid/vextor-watch-movement.webp', 1.25],
   ['assets/home-grid/idea-my-colorful-world.webp', 1.8],
-  ['assets/selected-work/after-school/flyer-covers/read-with-ease.webp', 1],
-  ['assets/home-grid/idea-storytellers-huddle.webp', 1.739],
   ['assets/home-grid/font-family-notebook.webp', 1.8],
+
   ['assets/home-grid/monotype-graphic-rights-keychain.webp', 16 / 9],
-  ['assets/home-grid/idea-read-with-ease.webp', 1.127],
   ['assets/home-grid/helvet-display.webp', 1.333],
   ['assets/home-grid/monotype-creative-advantage-cap.webp', 16 / 9],
-  ['assets/home-grid/dc-04.webp', 1],
   ['assets/home-grid/gotham-04-06.webp', 0.8],
   ['assets/home-grid/object-brand-board.webp', 1.5],
-  ['assets/selected-work/after-school/flyer-covers/sur-and-taal.webp', 1],
-  ['assets/selected-work/after-school/flyer-covers/musical-theatre.webp', 1],
   ['assets/home-grid/playhaus-hero.webp', 16 / 9],
   ['assets/home-grid/monotype-fonts-smartwatch.webp', 16 / 9],
-  ['assets/home-grid/vextor-technical-visuals.webp', 1.8],
-  ['assets/home-grid/dc-03.webp', 1],
-  ['assets/selected-work/after-school/flyer-covers/toddlers-explorations.webp', 1],
+
   ['assets/home-grid/playhaus-2.webp', 0.645],
-  ['assets/home-grid/dc-artboard-3.webp', 0.645],
   ['assets/home-grid/vextor-watch-lifestyle.webp', 1.25],
-  ['assets/selected-work/after-school/flyer-covers/baby-beats.webp', 1],
   ['assets/home-grid/monotype-creative-advantage-unboxing.webp', 16 / 9],
   ['assets/home-grid/vextor-watch-strap.webp', 1.5],
-  ['assets/selected-work/after-school/flyer-covers/theater-fellowship.webp', 1],
   ['assets/home-grid/open-house-flyer-03.webp', 1],
-  ['assets/selected-work/after-school/flyer-covers/day-care.webp', 1],
-  ['assets/home-grid/dreaming-child-workshop-cutout.webp', 1.569],
   ['assets/selected-work/after-school/flyer-covers/storytellers-huddle.webp', 1],
   ['assets/home-grid/ad-post-06-copy-5.webp', 1],
+
   ['assets/home-grid/vextor-box-and-watch.webp', 1.25],
-  ['assets/home-grid/dc-05.webp', 1],
   ['assets/home-grid/vextor-identity.webp', 1.5],
-  ['assets/home-grid/dc-06.webp', 1],
   ['assets/home-grid/gotham-04-02.webp', 0.8],
   ['assets/home-grid/ad-post-12.webp', 1],
   ['assets/home-grid/vextor-campaign-board.webp', 1.5],
@@ -84,7 +89,18 @@ function updateGridMediaFit(media) {
 const gridMediaSizes = new ResizeObserver(entries => {
   for (const { target } of entries) updateGridMediaFit(target);
 });
-const columnCount = Math.min(10, Math.max(1, Math.floor(photos.length / 7)));
+
+const gridImages = new IntersectionObserver((entries, observer) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    target.src = target.dataset.src;
+    const clip = target.nextElementSibling;
+    if (clip) clip.poster = target.src;
+    observer.unobserve(target);
+  }
+}, { rootMargin: '200px' });
+
+const columnCount = 7;
 for (let column = 0; column < columnCount; column++) {
   const lane = document.createElement('div');
   lane.className = 'lane';
@@ -100,10 +116,12 @@ for (let column = 0; column < columnCount; column++) {
 
     const image = document.createElement('img');
     image.alt = '';
-    image.fetchPriority = row < 3 && column < 6 ? 'auto' : 'low';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.dataset.src = imagePath;
     image.addEventListener('load', () => updateGridMediaFit(image));
-    image.src = imagePath;
     card.append(image);
+    gridImages.observe(image);
     gridMediaSizes.observe(image);
 
     if (videoPath) {
@@ -112,8 +130,8 @@ for (let column = 0; column < columnCount; column++) {
       clip.loop = true;
       clip.playsInline = true;
       clip.preload = 'none';
+      clip.dataset.src = videoPath;
       clip.addEventListener('loadedmetadata', () => updateGridMediaFit(clip));
-      clip.src = videoPath;
       clip.addEventListener('playing', () => clip.classList.add('has-playing-video'));
       for (const event of ['pause', 'waiting', 'error', 'emptied']) {
         clip.addEventListener(event, () => clip.classList.remove('has-playing-video'));
@@ -159,6 +177,7 @@ function syncGridClips() {
   const canPlay = gridVisible && !paused && allowGridExit.matches && !hero.classList.contains('is-exiting');
   for (const clip of gridClips) {
     if (canPlay && visibleGridClips.has(clip)) {
+      if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
       if (clip.paused) clip.play().catch(() => {});
     } else {
       clip.pause();

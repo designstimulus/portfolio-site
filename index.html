@@ -1,5 +1,5 @@
-<!doctype html><html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarvesh — Frames for brand stories</title><meta name="description" content="Sarvesh creates frames, identities and visual narratives for brands with something to say."><link rel="stylesheet" href="./style.css?v=hero-positioning"><link rel="stylesheet" href="./transition.css?v=hero-spacing"><link rel="stylesheet" href="./case-study.css?v=uniform-card-type"><link rel="stylesheet" href="./circular-stack.css?v=case-card-spacing"><script>
-  if ((!location.hash || location.hash === '#top') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+<!doctype html><html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarvesh — Frames for brand stories</title><meta name="description" content="Sarvesh creates frames, identities and visual narratives for brands with something to say."><link rel="stylesheet" href="./style.css?v=resume-nav"><link rel="stylesheet" href="./transition.css?v=hero-spacing"><link rel="stylesheet" href="./case-study.css?v=artwork-grid"><link rel="stylesheet" href="./circular-stack.css?v=artwork-grid"><script>
+  if ((!location.hash || location.hash === '#top') && matchMedia('(min-width: 701px) and (min-height: 500px) and (prefers-reduced-motion: no-preference)').matches) {
     const root = document.documentElement;
     root.classList.add('has-frame-intro');
     setTimeout(() => {
@@ -14,7 +14,7 @@
     <span class="frame-intro__landing">frames</span>
   </div>
 </div>
-<main id="top"><header class="hero hero--black"><nav class="nav"><a class="brand" href="#top">sarvesh<span>.</span></a><div class="nav-links"><a href="#work" data-show-work>work</a><a href="#about">about</a><a href="#contact" class="dark-pill">let’s talk</a></div></nav><div class="hero-copy"><h1><span><span class="hero-word">Built</span> <span class="hero-word" data-frame-intro-target>frames</span></span> <span><span class="hero-word">which</span> <span class="hero-word">tell</span></span> <span><em><span class="hero-word">brand</span> <span class="hero-word">stories.</span></em></span></h1><div class="hero-note"><p>I design campaigns and the systems behind them.</p><strong>Sarvesh Bane · Senior Designer at Monotype</strong></div><a class="hero-work-link" href="#work" data-show-work>View case studies <span class="scribble-icon scribble-icon--up" aria-hidden="true"></span></a></div><div class="hero-tease" aria-hidden="true"><img src="assets/portfolio/dc-workshop.png"><img src="assets/portfolio/playhaus-1.png"><img src="assets/portfolio/gotham-1.jpg"><img src="assets/portfolio/dc-artboard-2.png"><img src="assets/portfolio/playhaus-2.png"></div></header>
+<main id="top"><header class="hero hero--black"><nav class="nav"><a class="brand" href="#top">sarvesh<span>.</span></a><div class="nav-links"><a href="#work" data-show-work>work</a><a href="#about">about</a><a href="./assets/sarvesh-bane-resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">résumé</a><a href="#contact" class="dark-pill">let’s talk</a></div></nav><div class="hero-copy"><h1><span><span class="hero-word">Built</span> <span class="hero-word" data-frame-intro-target>frames</span></span> <span><span class="hero-word">which</span> <span class="hero-word">tell</span></span> <span><em><span class="hero-word">brand</span> <span class="hero-word">stories.</span></em></span></h1><div class="hero-note"><p>I design campaigns and the systems behind them.</p><strong>Sarvesh Bane · Senior Designer at Monotype</strong></div><a class="hero-work-link" href="#work" data-show-work>View case studies <span class="scribble-icon scribble-icon--up" aria-hidden="true"></span></a></div></header>
 <script src="./frame-intro.js"></script>
 <div class="work-stage">
 <div class="work-stage__frame">
@@ -57,12 +57,107 @@
 </div>
 </div>
 <section class="case-studies" id="work" aria-label="Case studies" tabindex="-1" hidden>
-  <div class="case-gallery-controls" role="group" aria-label="Browse case studies">
-    <button class="case-gallery-controls__previous" type="button" aria-label="Previous case study" aria-controls="case-deck"><span class="scribble-icon scribble-icon--back" aria-hidden="true"></span></button>
-    <p class="case-gallery-controls__position" role="status" aria-atomic="true"></p>
-    <button class="case-gallery-controls__next" type="button" aria-label="Next case study" aria-controls="case-deck"><span class="scribble-icon scribble-icon--forward" aria-hidden="true"></span></button>
-  </div>
-  <div class="case-deck" id="case-deck" role="group" aria-label="Case study gallery"></div>
+    <div class="case-gallery-controls" role="group" aria-label="Browse case studies">
+      <button class="case-gallery-controls__previous" type="button" aria-label="Previous case study" aria-controls="case-deck"><span class="scribble-icon scribble-icon--back" aria-hidden="true"></span></button>
+      <p class="case-gallery-controls__position" role="status" aria-atomic="true"></p>
+      <button class="case-gallery-controls__next" type="button" aria-label="Next case study" aria-controls="case-deck"><span class="scribble-icon scribble-icon--forward" aria-hidden="true"></span></button>
+    </div>
+    <div class="case-deck" id="case-deck" role="group" aria-label="Case study gallery">
+      <article class="case-card">
+        <a class="case-card__open" href="./work/gotham.html">
+          <img src="./assets/home-projects/gotham.webp" alt="Times Square billboards celebrating 25 years of Gotham" width="760" height="428" loading="lazy" decoding="async">
+          <div class="case-card__info">
+            <div class="case-card__heading">
+              <h3 class="case-card__title">Gotham 25th anniversary</h3>
+              <span class="case-card__arrow" aria-hidden="true"><span class="scribble-icon scribble-icon--out"></span></span>
+            </div>
+            <span class="case-card__contribution">Developed four campaign images inspired by New York street typography.</span>
+            <div class="case-card__meta">
+              <span class="case-card__tags"><span>Campaign</span><span>Typography</span></span>
+              <time class="case-card__year" datetime="2026">2026</time>
+            </div>
+          </div>
+        </a>
+      </article>
+      <article class="case-card">
+        <a class="case-card__open" href="./work/what-the-fonts.html">
+          <img src="./assets/home-projects/what-the-fonts.webp" alt="WhatTheFont wordmark over oversized letterforms" width="720" height="720" loading="lazy" decoding="async">
+          <div class="case-card__info">
+            <div class="case-card__heading">
+              <h3 class="case-card__title">What the fonts</h3>
+              <span class="case-card__arrow" aria-hidden="true"><span class="scribble-icon scribble-icon--out"></span></span>
+            </div>
+            <span class="case-card__contribution">Shaped the story and visual language for the launch promo and product demo.</span>
+            <div class="case-card__meta">
+              <span class="case-card__tags"><span>Visual design</span><span>Product demo</span></span>
+              <time class="case-card__year" datetime="2023">2023</time>
+            </div>
+          </div>
+        </a>
+      </article>
+      <article class="case-card">
+        <a class="case-card__open" href="./work/monotype-motion-guidelines.html">
+          <img src="./assets/home-projects/motion-guidelines.webp" alt="Oversized green Japanese katakana in a Monotype motion frame" width="720" height="720" loading="lazy" decoding="async">
+          <div class="case-card__info">
+            <div class="case-card__heading">
+              <h3 class="case-card__title">Monotype motion guidelines</h3>
+              <span class="case-card__arrow" aria-hidden="true"><span class="scribble-icon scribble-icon--out"></span></span>
+            </div>
+            <span class="case-card__contribution">Helped turn years of motion work into a reusable design system.</span>
+            <div class="case-card__meta">
+              <span class="case-card__tags"><span>Motion design</span><span>Brand guidelines</span></span>
+            </div>
+          </div>
+        </a>
+      </article>
+      <article class="case-card">
+        <a class="case-card__open" href="./work/static-ad-production.html">
+          <img src="./assets/home-projects/static-ads.webp" alt="Four Monotype webinar ads in a grid" width="760" height="760" loading="lazy" decoding="async">
+          <div class="case-card__info">
+            <div class="case-card__heading">
+              <h3 class="case-card__title">Static ad production system</h3>
+              <span class="case-card__arrow" aria-hidden="true"><span class="scribble-icon scribble-icon--out"></span></span>
+            </div>
+            <span class="case-card__contribution">Built reusable templates that cut a typical ad batch from three days to about one.</span>
+            <div class="case-card__meta">
+              <span class="case-card__tags"><span>Design systems</span><span>Digital ads</span></span>
+            </div>
+          </div>
+        </a>
+      </article>
+      <article class="case-card">
+        <a class="case-card__open" href="./work/creative-characters.html">
+          <img src="./assets/home-projects/creative-characters.webp" alt="Black-and-white Creative Characters intro with repeated typography" width="760" height="760" loading="lazy" decoding="async">
+          <div class="case-card__info">
+            <div class="case-card__heading">
+              <h3 class="case-card__title">Creative characters podcast</h3>
+              <span class="case-card__arrow" aria-hidden="true"><span class="scribble-icon scribble-icon--out"></span></span>
+            </div>
+            <span class="case-card__contribution">Led the type-led reel format as average views per reel rose from 3.4K to 12K.</span>
+            <div class="case-card__meta">
+              <span class="case-card__tags"><span>Motion direction</span><span>Social campaign</span></span>
+              <time class="case-card__year" datetime="2022">2022</time>
+            </div>
+          </div>
+        </a>
+      </article>
+      <article class="case-card">
+        <a class="case-card__open" href="./work/after-school-programs.html">
+          <img src="./assets/home-projects/type-at-play.webp" alt="After School Programs artwork with colourful lettering and workshop illustrations" width="760" height="760" loading="lazy" decoding="async">
+          <div class="case-card__info">
+            <div class="case-card__heading">
+              <h3 class="case-card__title">Type at play</h3>
+              <span class="case-card__arrow" aria-hidden="true"><span class="scribble-icon scribble-icon--out"></span></span>
+            </div>
+            <span class="case-card__contribution">Created five visual identities for one children’s workshop campaign.</span>
+            <div class="case-card__meta">
+              <span class="case-card__tags"><span>Campaign</span><span>Typography</span></span>
+              <time class="case-card__year" datetime="2026">2026</time>
+            </div>
+          </div>
+        </a>
+      </article>
+    </div>
 </section>
 <section class="portfolio-about" id="about" aria-labelledby="about-title" tabindex="-1">
   <div class="portfolio-about__inner">
@@ -104,4 +199,4 @@
   </section>
 </section>
 </main>
-<dialog class="case-modal" id="case-modal" aria-labelledby="case-modal-title"><button class="case-modal__close" aria-label="Close case study">Close <span class="scribble-icon scribble-icon--close" aria-hidden="true"></span></button><div class="case-modal__meta"><span class="case-modal__index">01</span><span>Case study</span></div><h2 class="case-modal__title" id="case-modal-title">Project title</h2><p class="case-modal__dek">A visual system shaped through type, image and sequence.</p><div class="case-modal__grid"><img class="case-modal__image" alt=""><div class="case-modal__copy"><p class="case-modal__label">The frame</p><p class="case-modal__body">Every project starts with a question: what does this brand need people to feel before they understand what it does?</p><p class="case-modal__label">The work</p><p class="case-modal__body">Identity, art direction, typography and a visual language built to travel across every touchpoint.</p></div></div></dialog><footer><span>© 2026 Sarvesh</span><a href="#top">Back to top <span class="scribble-icon scribble-icon--up" aria-hidden="true"></span></a></footer><script src="./script.js?v=conditional-grid-media-scale"></script><script src="./case-study.js?v=uniform-card-type"></script></body></html>
+<dialog class="case-modal" id="case-modal" aria-labelledby="case-modal-title"><button class="case-modal__close" aria-label="Close case study">Close <span class="scribble-icon scribble-icon--close" aria-hidden="true"></span></button><div class="case-modal__meta"><span class="case-modal__index">01</span><span>Case study</span></div><h2 class="case-modal__title" id="case-modal-title">Project title</h2><p class="case-modal__dek">A visual system shaped through type, image and sequence.</p><div class="case-modal__grid"><img class="case-modal__image" alt=""><div class="case-modal__copy"><p class="case-modal__label">The frame</p><p class="case-modal__body">Every project starts with a question: what does this brand need people to feel before they understand what it does?</p><p class="case-modal__label">The work</p><p class="case-modal__body">Identity, art direction, typography and a visual language built to travel across every touchpoint.</p></div></div></dialog><footer><span>© 2026 Sarvesh</span><a href="#top">Back to top <span class="scribble-icon scribble-icon--up" aria-hidden="true"></span></a></footer><script src="./script.js?v=monotype-saas-videos-dec05"></script><script src="./case-study.js?v=artwork-grid"></script></body></html>

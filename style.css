@@ -118,6 +118,8 @@
   :root { --hero-height: max(490px, 73svh); }
   .hero--black { min-height: var(--hero-height); }
   .hero--black .hero-copy { font-size: clamp(34px, min(11vw, var(--hero-copy-max)), 76px); }
+  .hero--black .hero-copy h1 > span,
+  .hero--black .hero-note { animation: none; }
   .hero--black .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; }
   .hero--black .nav .dark-pill { background: var(--paper); color: var(--ink); }
   .hero--black .hero-kicker { top: 74px; }
@@ -211,7 +213,6 @@
 }
 
 .animated-grid .collage { top: 0; }
-.animated-grid .grid-overlay { top: calc(84px + var(--hero-grid-overlap)); }
 
 .manifesto {
   position: relative;
@@ -867,4 +868,9 @@
   .taste-chat__send .scribble-icon::before,
   .case-card__arrow .scribble-icon::before,
   button .scribble-icon::before { background: ButtonText; }
+}
+
+@media (max-width: 360px) {
+  .hero--black .nav a { padding-inline: 7px; }
+  .hero--black .nav-links { gap: 4px; }
 }
