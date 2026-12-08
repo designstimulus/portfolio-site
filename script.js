@@ -94,11 +94,9 @@ const gridImages = new IntersectionObserver((entries, observer) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
     target.src = target.dataset.src;
-    const clip = target.nextElementSibling;
-    if (clip) clip.poster = target.src;
     observer.unobserve(target);
   }
-}, { rootMargin: '200px' });
+}, { rootMargin: '100px 0px' });
 
 const columnCount = 7;
 for (let column = 0; column < columnCount; column++) {
@@ -154,7 +152,10 @@ const motionIcon = toggle.querySelector('.scribble-icon');
 const motionLabel = toggle.querySelector('.motion-toggle__label');
 let paused = false;
 let gridVisible = false;
+let gridReadyForVideo = false;
 let driftFrame = 0;
+let pendingClipStart = 0;
+const maxPlayingClips = 2;
 
 function requestDrift() {
   if (!driftFrame && gridVisible && !paused && allowGridExit.matches && !hero.classList.contains('is-exiting')) {
@@ -174,31 +175,43 @@ function drift(now) {
 }
 
 function syncGridClips() {
-  const canPlay = gridVisible && !paused && allowGridExit.matches && !hero.classList.contains('is-exiting');
+  clearTimeout(pendingClipStart);
+  const canPlay = gridReadyForVideo && !document.hidden && !paused &&
+    allowGridExit.matches && !hero.classList.contains('is-exiting');
+  const playing = canPlay ? [...visibleGridClips].slice(0, maxPlayingClips) : [];
   for (const clip of gridClips) {
-    if (canPlay && visibleGridClips.has(clip)) {
-      if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
-      if (clip.paused) clip.play().catch(() => {});
-    } else {
-      clip.pause();
-    }
+    if (!playing.includes(clip) && !clip.paused) clip.pause();
   }
+  const clipsToStart = playing.filter(clip => clip.paused);
+  if (!clipsToStart.length) return;
+
+  // Let scrolling settle before fetching newly visible video.
+  pendingClipStart = setTimeout(() => {
+    for (const clip of clipsToStart) {
+      if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
+      clip.play().catch(() => {});
+    }
+  }, 180);
 }
 
+const clipVisibility = .6;
 const clipObserver = new IntersectionObserver(entries => {
-  for (const { target, isIntersecting } of entries) {
-    if (isIntersecting) visibleGridClips.add(target);
+  for (const { target, intersectionRatio } of entries) {
+    if (intersectionRatio >= clipVisibility) visibleGridClips.add(target);
     else visibleGridClips.delete(target);
   }
   syncGridClips();
-}, { root: hero.querySelector('.grid-art') });
+}, { threshold: clipVisibility });
 gridClips.forEach(clip => clipObserver.observe(clip));
 
+const gridVideoVisibility = .55;
 new IntersectionObserver(([entry]) => {
   gridVisible = entry.isIntersecting;
+  gridReadyForVideo = entry.intersectionRatio >= gridVideoVisibility;
   requestDrift();
   syncGridClips();
-}).observe(hero);
+}, { threshold: [0, gridVideoVisibility] }).observe(hero);
+document.addEventListener('visibilitychange', syncGridClips);
 allowGridExit.addEventListener('change', () => {
   requestDrift();
   syncGridClips();
